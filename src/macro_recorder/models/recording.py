@@ -1,13 +1,13 @@
 from dataclasses import dataclass, asdict, field
 
-from macro_recorder.models.mouse_event import MouseEvent
+from macro_recorder.models.event import Event
 from macro_recorder.models.recording_metadata import RecordingMetadata
 
 
 @dataclass
 class Recording:
     metadata: RecordingMetadata
-    events: list[MouseEvent] = field(default_factory=list)
+    events: list[Event] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         return {
@@ -18,5 +18,5 @@ class Recording:
     @classmethod
     def from_dict(cls, data: dict) -> "Recording":
         metadata = RecordingMetadata(**data["metadata"])
-        events = [MouseEvent.from_dict(e) for e in data["events"]]
+        events = [Event.from_dict(e) for e in data["events"]]
         return cls(metadata=metadata, events=events)

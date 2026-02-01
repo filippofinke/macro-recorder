@@ -3,6 +3,8 @@ from rich.progress import Progress, SpinnerColumn, TextColumn, BarColumn, TaskPr
 
 from macro_recorder.models.recording import Recording
 from macro_recorder.observers.playback_observer import PlaybackObserver
+from macro_recorder.utils.key_combos_manager import KeyComboFormatter
+from macro_recorder.config import KEYCOMBOS
 
 
 class PlaybackUI(PlaybackObserver):
@@ -43,7 +45,7 @@ class PlaybackUI(PlaybackObserver):
         self.console.print("[green]Playback complete![/]")
 
     def on_playback_pause(self) -> None:
-        self.console.print("[yellow]Paused - Press Cmd+Space to resume[/]")
+        self.console.print(f"[yellow]Paused - Press {KeyComboFormatter.to_string(KEYCOMBOS.PAUSE)} to resume[/]")
 
     def on_playback_resume(self) -> None:
         self.console.print("[green]Resumed[/]")

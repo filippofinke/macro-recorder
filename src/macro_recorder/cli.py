@@ -26,10 +26,26 @@ def main() -> None:
         default=3,
         help="Seconds to wait before recording starts (default: 3)"
     )
+    record_parser.add_argument(
+        "-p", "--pause",
+        action="store_true",
+        help="Start paused. You will have to unpause using the keyboard shortcut in the table."
+    )
     record_parser.set_defaults(func=cmd_record)
 
     play_parser = subparsers.add_parser("play", help="Play a recorded macro")
     play_parser.add_argument("file", help="Path to the recording file")
+    play_parser.add_argument(
+        "-d", "--delay",
+        type=int,
+        default=3,
+        help="Seconds to wait before recording starts (default: 3)"
+    )
+    play_parser.add_argument(
+        "-p", "--pause",
+        action="store_true",
+        help="Start paused. You will have to unpause using the keyboard shortcut in the table."
+    )
     play_parser.add_argument(
         "-s", "--speed",
         type=float,

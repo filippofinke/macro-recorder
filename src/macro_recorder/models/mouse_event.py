@@ -1,7 +1,7 @@
 from dataclasses import dataclass, asdict
 from typing import Optional
 
-from macro_recorder.models.event_type import EventType
+from macro_recorder.models.event import EventType
 
 
 @dataclass

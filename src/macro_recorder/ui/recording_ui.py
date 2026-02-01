@@ -5,10 +5,11 @@ from rich.panel import Panel
 from rich.live import Live
 from rich.text import Text
 
-from macro_recorder.models.mouse_event import MouseEvent
-from macro_recorder.models.event_type import EventType
+from macro_recorder.models.event import Event, EventType
 from macro_recorder.models.recording_metadata import RecordingMetadata
 from macro_recorder.observers.recording_observer import RecordingObserver
+from macro_recorder.utils.key_combos_manager import KeyComboFormatter
+from macro_recorder.config import KEYCOMBOS
 
 
 class RecordingUI(RecordingObserver):
@@ -18,6 +19,7 @@ class RecordingUI(RecordingObserver):
         self.event_count = 0
         self.click_count = 0
         self.scroll_count = 0
+        self.keypress_count = 0
         self._live: Live | None = None
         self._running = False
 
@@ -27,6 +29,7 @@ class RecordingUI(RecordingObserver):
         content.append(f"Duration: {elapsed:06.2f}s\n", style="white")
         content.append(f"Events:   {self.event_count:,}\n", style="white")
         content.append(f"Clicks:   {self.click_count}  |  Scrolls: {self.scroll_count}", style="dim")
+        content.append(f"Key presses:   {self.keypress_count}", style="dim")
         return Panel(content, title="[bold red]Recording[/]", border_style="red")
 
     def on_start(self) -> None:
@@ -34,14 +37,17 @@ class RecordingUI(RecordingObserver):
         self.event_count = 0
         self.click_count = 0
         self.scroll_count = 0
+        self.keypress_count = 0
         self._running = True
         self._live = Live(self._build_panel(), console=self.console, refresh_per_second=10)
         self._live.start()
 
-    def on_event(self, event: MouseEvent) -> None:
+    def on_event(self, event: Event) -> None:
         self.event_count += 1
         if event.event_type == EventType.CLICK and event.pressed:
             self.click_count += 1
+        elif event.event_type == EventType.KEYPRESS:
+            self.keypress_count += 1
         elif event.event_type == EventType.SCROLL:
             self.scroll_count += 1
         if self._live:
@@ -56,7 +62,7 @@ class RecordingUI(RecordingObserver):
     def on_pause(self) -> None:
         if self._live:
             self._live.update(Panel(
-                Text("PAUSED - Press Cmd+Space to resume", style="yellow"),
+                Text(f"PAUSED - Press {KeyComboFormatter.to_string(KEYCOMBOS.PAUSE)} to resume", style="yellow"),
                 title="[bold yellow]Paused[/]",
                 border_style="yellow"
             ))
