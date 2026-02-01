@@ -6,6 +6,8 @@ from rich.table import Table
 
 from macro_recorder.models.recording import Recording
 
+from macro_recorder.utils.key_combos_manager import KeyComboFormatter
+from macro_recorder.config import KEYCOMBOS
 
 class RichUI:
     def __init__(self):
@@ -45,13 +47,19 @@ class RichUI:
         table.add_row("  Moves", str(meta.move_count))
         table.add_row("  Clicks", str(meta.click_count))
         table.add_row("  Scrolls", str(meta.scroll_count))
+        table.add_row("  Key presses", str(meta.keypress_count))
         self.console.print(table)
 
-    def show_shortcuts(self) -> None:
+    def show_shortcuts(self, for_recording) -> None:
         table = Table(border_style="dim")
         table.add_column("Key", style="bold cyan")
         table.add_column("Action", style="white")
-        table.add_row("Cmd+R", "Stop recording")
-        table.add_row("Cmd+Space", "Pause/Resume")
-        table.add_row("ESC", "Exit playback")
+        # table.add_row("Cmd+R", "Stop recording")
+        if for_recording:
+            table.add_row(KeyComboFormatter.to_string(KEYCOMBOS.STOP), "Stop recording")
+        # table.add_row("Cmd+Space", "Pause/Resume")
+        table.add_row(KeyComboFormatter.to_string(KEYCOMBOS.PAUSE), "Pause/Resume")
+        # table.add_row("ESC", "Exit playback")
+        if not for_recording:
+            table.add_row(KeyComboFormatter.to_string(KEYCOMBOS.EXIT), "Exit playback")
         self.console.print(table)

@@ -1,12 +1,12 @@
 from abc import ABC, abstractmethod
 
-from macro_recorder.models.mouse_event import MouseEvent
+from macro_recorder.models.event import Event
 from macro_recorder.models.recording_metadata import RecordingMetadata
 
 
 class RecordingObserver(ABC):
     @abstractmethod
-    def on_event(self, event: MouseEvent) -> None:
+    def on_event(self, event: Event) -> None:
         pass
 
     @abstractmethod

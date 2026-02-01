@@ -31,9 +31,13 @@ def cmd_play(args) -> None:
     ui.info(f"Playing: [bold]{recording.metadata.name}[/]")
     ui.info(f"Speed: [bold]{args.speed}x[/] | Repeat: [bold]{'inf' if args.repeat == 0 else args.repeat}[/]")
     ui.console.print()
+    ui.show_shortcuts(False)
+
+    if not args.pause:
+        ui.countdown(args.delay)
 
     player = MacroPlayer(recording, speed=args.speed, repeat=args.repeat)
     playback_ui = PlaybackUI(ui.console)
     player.add_observer(playback_ui)
 
-    player.play()
+    player.play(args.pause)

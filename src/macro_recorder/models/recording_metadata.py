@@ -11,3 +11,4 @@ class RecordingMetadata:
     click_count: int = 0
     scroll_count: int = 0
     move_count: int = 0
+    keypress_count: int = 0

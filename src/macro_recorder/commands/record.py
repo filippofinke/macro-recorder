@@ -14,16 +14,17 @@ def cmd_record(args) -> None:
     ui.header()
     ui.info(f"Recording: [bold]{args.name}[/]")
     ui.info(f"Output: [dim]{output_path}[/]")
-    ui.show_shortcuts()
+    ui.show_shortcuts(True)
     ui.console.print()
 
-    ui.countdown(args.delay)
+    if not args.pause:
+        ui.countdown(args.delay)
 
     recorder = MacroRecorder(name=args.name)
     recording_ui = RecordingUI(ui.console)
     recorder.add_observer(recording_ui)
 
-    recorder.start()
+    recorder.start(args.pause)
     recording = recorder.stop()
 
     storage.save(recording, output_path)
